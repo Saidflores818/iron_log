@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- ── PWA ──────────────────────────────────────────────────────────── -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="IronLog" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+    <!-- ── Viewport ──────────────────────────────────────────────────────── -->
+    <meta name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+
+    <!-- ── SEO / Social ─────────────────────────────────────────────────── -->
+    <meta name="description" content="Tu registro de entrenamientos. Tu progreso. Tu récord." />
+    <title>⚡ IronLog</title>
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+
+    <!-- ── Splash screen color for iOS ──────────────────────────────────── -->
+    <style>
+      html, body { background: #0a0a0a; margin: 0; padding: 0; }
+      /* Evita el flash blanco en iOS al abrir la PWA */
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- ── Service Worker registration ──────────────────────────────────── -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/sw.js", { scope: "/" })
+            .then(reg => {
+              console.log("[IronLog SW] Registrado:", reg.scope);
+
+              // Auto-update cuando hay nueva versión
+              reg.addEventListener("updatefound", () => {
+                const newSW = reg.installing;
+                newSW.addEventListener("statechange", () => {
+                  if (newSW.state === "installed" && navigator.serviceWorker.controller) {
+                    console.log("[IronLog SW] Nueva versión disponible");
+                  }
+                });
+              });
+            })
+            .catch(err => console.warn("[IronLog SW] Error:", err));
+        });
+      }
+    </script>
+  </body>
+</html>

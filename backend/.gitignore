@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Env — NUNCA subir a Git
+.env
+
+# Base de datos local
+*.db
+*.sqlite
+
+# IDE
+.vscode/
+.idea/
